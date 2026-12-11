@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123361">
+  <title>VetCare | Gestión veterinaria</title>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="inicio" aria-label="VetCare, inicio">
+        <span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+        <span><strong>VetCare</strong><small>Veterinaria</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <button class="nav-link active" data-page="inicio"><span><i class="fa-solid fa-house"></i></span>Inicio</button>
+        <button class="nav-link" data-page="citas"><span><i class="fa-solid fa-calendar-check"></i></span>Citas</button>
+        <button class="nav-link" data-page="mascotas"><span><i class="fa-solid fa-paw"></i></span>Mascotas</button>
+        <button class="nav-link" data-page="historial"><span><i class="fa-solid fa-heart-pulse"></i></span>Historial clínico</button>
+        <button class="nav-link" data-page="facturas"><span><i class="fa-solid fa-file-invoice-dollar"></i></span>Facturación</button>
+        <button class="nav-link" data-page="empleados"><span><i class="fa-solid fa-user-doctor"></i></span>Empleados</button>
+      </nav>
+      <section class="sidebar-promo">
+        <div class="promo-heart"><i class="fa-solid fa-heart" aria-hidden="true"></i></div>
+        <strong>Cuidamos a tus mascotas</strong>
+        <span>Siempre con amor</span>
+        <div class="promo-pets" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&amp;fit=crop&amp;w=320&amp;h=360&amp;q=80" alt="">
+          <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&amp;fit=crop&amp;w=320&amp;h=360&amp;q=80" alt="">
+        </div>
+      </section>
+      <div class="sidebar-footer">Tu clínica, más cerca de ellos.</div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" id="menu-toggle" aria-label="Abrir menú"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+        <div class="topbar-spacer"></div>
+        <button class="icon-button notification-button" aria-label="Notificaciones"><i class="fa-regular fa-bell" aria-hidden="true"></i><span class="notification-dot"></span></button>
+        <div class="profile">
+          <div class="avatar">VC</div>
+          <div><strong>Equipo VetCare</strong><small>Administración</small></div>
+          <span class="chevron"><i class="fa-solid fa-angle-down" aria-hidden="true"></i></span>
+        </div>
+      </header>
+      <section class="page-content" id="page-content" aria-live="polite">
+        <div class="loading">Cargando información…</div>
+      </section>
+    </main>
+  </div>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <dialog class="record-dialog" id="record-dialog">
+    <form id="record-form">
+      <div class="dialog-heading">
+        <div><span class="eyebrow">GESTIÓN DE REGISTROS</span><h2 id="dialog-title">Nuevo registro</h2></div>
+        <button class="icon-button dialog-close" type="button" data-close-dialog aria-label="Cerrar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      </div>
+      <div class="form-grid" id="form-fields"></div>
+      <div class="dialog-actions">
+        <button class="button button-quiet" type="button" data-close-dialog>Cancelar</button>
+        <button class="button button-primary" id="save-record" type="button"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>Guardar</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog class="confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-title">
+    <div class="confirm-icon"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></div>
+    <h2 id="confirm-title">Confirmar eliminación</h2>
+    <p id="confirm-message"></p>
+    <div class="dialog-actions">
+      <button class="button button-quiet" id="cancel-delete" type="button">Cancelar</button>
+      <button class="button button-danger" id="confirm-delete" type="button"><i class="fa-solid fa-trash" aria-hidden="true"></i>Eliminar</button>
+    </div>
+  </dialog>
+</body>
+</html>
